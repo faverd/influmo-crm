@@ -41,21 +41,21 @@ html, body {
 
 @layer components {
   .card {
-    @apply bg-white rounded-[16px] shadow-card p-5;
+    @apply bg-white rounded-card shadow-card p-4;
   }
 
   .btn-primary {
-    @apply bg-brand text-white font-semibold rounded-[10px] px-4 py-2 text-sm
+    @apply bg-brand text-white font-semibold rounded-btn px-4 py-2 text-sm
            hover:bg-brand-dark transition-colors flex items-center gap-2;
   }
 
   .btn-ghost {
-    @apply bg-transparent text-gray-600 font-medium rounded-[10px] px-4 py-2 text-sm
+    @apply bg-transparent text-gray-600 font-medium rounded-btn px-4 py-2 text-sm
            hover:bg-gray-100 transition-colors flex items-center gap-2;
   }
 
   .btn-outline {
-    @apply bg-white border border-gray-200 text-gray-700 font-medium rounded-[10px] px-4 py-2 text-sm
+    @apply bg-white border border-gray-200 text-gray-700 font-medium rounded-btn px-4 py-2 text-sm
            hover:bg-gray-50 transition-colors flex items-center gap-2;
   }
 
@@ -73,7 +73,7 @@ html, body {
   }
 
   .input {
-    @apply w-full bg-gray-50 border border-gray-200 rounded-[10px] px-3 py-2 text-sm
+    @apply w-full bg-gray-50 border border-gray-200 rounded-btn px-3 py-2 text-sm
            text-gray-900 placeholder-gray-400 outline-none focus:ring-2 focus:ring-brand/30
            focus:border-brand transition-colors;
   }
@@ -107,3 +107,15 @@ html, body {
   animation: bell-ring 0.6s ease-in-out;
   transform-origin: top center;
 }
+
+/* Data tables: fine row/column lines, compact rows, zebra + hover */
+main table:has(> thead) { border-collapse: collapse; }
+main table:has(> thead) th,
+main table:has(> thead) td { border: 1px solid #e2e8e6; padding-top: 0.45rem !important; padding-bottom: 0.45rem !important; }
+main table:has(> thead) th:first-child, main table:has(> thead) td:first-child { border-left: 0; }
+main table:has(> thead) th:last-child, main table:has(> thead) td:last-child { border-right: 0; }
+main table:has(> thead) thead tr:first-child th { border-top: 0; }
+main table:has(> thead) tbody tr:last-child td { border-bottom: 0; }
+main table:has(> thead) thead th { background: #eef3f2; color: #475569; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+main table:has(> thead) tbody tr:nth-child(even) { background: color-mix(in srgb, rgb(var(--brand-rgb)) 5%, #fff); }
+main table:has(> thead) tbody tr:hover { background: color-mix(in srgb, rgb(var(--brand-rgb)) 10%, #fff); }

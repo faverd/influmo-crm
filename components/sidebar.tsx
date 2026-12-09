@@ -233,16 +233,16 @@ function SidebarInner() {
         <button
           onClick={() => setCollapsed(c => !c)}
           title={collapsed ? 'Expandir menú' : 'Contraer menú'}
-          className="hidden md:flex absolute -right-3 top-[60px] z-10 w-6 h-6 bg-white border border-gray-200 text-gray-600 rounded-full items-center justify-center shadow-sm hover:bg-gray-50 transition-colors"
+          className="hidden md:flex absolute -right-3 top-[68px] z-10 w-6 h-6 bg-white border border-gray-200 text-gray-600 rounded-full items-center justify-center shadow-sm hover:bg-gray-50 transition-colors"
         >
           {collapsed ? <ChevronRight size={12} /> : <ChevronLeft size={12} />}
         </button>
 
       {/* Logo — sits in the same dark band as the top bar */}
-      <div className={cn('h-14 shrink-0 flex items-center justify-center gap-2.5 px-4', collapsed && 'px-2')}>
+      <div className={cn('h-16 shrink-0 flex items-center justify-center gap-2.5 px-4 pt-2', collapsed && 'px-2')}>
         {navLogo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={navLogo} alt="Logo" className={cn('object-contain', collapsed ? 'w-8 h-8' : 'h-10 max-w-[190px]')} />
+          <img src={navLogo} alt="Logo" className={cn('object-contain', collapsed ? 'w-8 h-8' : 'h-9 max-w-[180px]')} />
         ) : (
           <>
             <div className="w-9 h-9 bg-brand rounded-xl flex items-center justify-center shrink-0 shadow-sm">

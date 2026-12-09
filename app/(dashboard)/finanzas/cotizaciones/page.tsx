@@ -4,6 +4,8 @@ import {
   Plus, Search, FileText, CheckCircle, XCircle, Clock, Send, Eye, Trash2,
   Share2, Mail, Printer, Download, Pencil, FileSpreadsheet, ChevronDown, Filter,
 } from 'lucide-react'
+import ActionMenu from '@/components/action-menu'
+import StatCard, { STAT_COLORS } from '@/components/stat-card'
 import { generateCotizacionPDF, type CotizacionPdfData, type CompanyBranding } from '@/lib/cotizacion-pdf'
 import { downloadAsExcel } from '@/lib/excel-export'
 import PdfPreviewModal from '@/components/pdf-preview-modal'
@@ -217,17 +219,10 @@ export default function CotizacionesPage() {
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4 mb-4 sm:mb-6">
-        {[
-          { label: 'Total', value: stats.total, color: 'text-gray-700' },
-          { label: 'Aprobadas', value: stats.aprobadas, color: 'text-green-600' },
-          { label: 'Pendientes', value: stats.pendientes, color: 'text-blue-600' },
-          { label: 'Monto Aprobado', value: fmt(stats.monto), color: 'text-emerald-600' },
-        ].map(s => (
-          <div key={s.label} className="bg-white rounded-xl border border-gray-100 p-2.5 sm:p-4">
-            <p className="text-[10px] sm:text-xs text-gray-400 mb-0.5 sm:mb-1 truncate">{s.label}</p>
-            <p className={`text-base sm:text-xl font-bold ${s.color}`}>{s.value}</p>
-          </div>
-        ))}
+        <StatCard label="Total cotizaciones" value={stats.total} color={STAT_COLORS[0]} active />
+        <StatCard label="Aprobadas" value={stats.aprobadas} color={STAT_COLORS[1]} pct={stats.total ? Math.round(stats.aprobadas / stats.total * 100) + '%' : undefined} />
+        <StatCard label="Pendientes" value={stats.pendientes} color={STAT_COLORS[2]} pct={stats.total ? Math.round(stats.pendientes / stats.total * 100) + '%' : undefined} />
+        <StatCard label="Monto aprobado" value={fmt(stats.monto)} color={STAT_COLORS[3]} />
       </div>
 
       {/* Search + filters + export */}
@@ -290,21 +285,16 @@ export default function CotizacionesPage() {
                     </select>
                   </td>
                   <td className="px-4 py-3">
-                    <div className="flex items-center gap-0.5">
-                      <button onClick={() => setPreviewCot(c)} title="Visualizar"
-                        className="p-1.5 hover:bg-gray-100 rounded-lg transition text-gray-400 hover:text-gray-700"><Eye size={14} /></button>
-                      <button onClick={() => directShare(c)} title="Compartir"
-                        className="p-1.5 hover:bg-gray-100 rounded-lg transition text-gray-400 hover:text-gray-700"><Share2 size={14} /></button>
-                      <button onClick={() => directEmail(c)} title="Enviar por correo"
-                        className="p-1.5 hover:bg-gray-100 rounded-lg transition text-gray-400 hover:text-gray-700"><Mail size={14} /></button>
-                      <button onClick={() => directDownload(c)} title="Descargar"
-                        className="p-1.5 hover:bg-gray-100 rounded-lg transition text-gray-400 hover:text-gray-700"><Download size={14} /></button>
-                      <button onClick={() => directPrint(c)} title="Imprimir"
-                        className="p-1.5 hover:bg-gray-100 rounded-lg transition text-gray-400 hover:text-gray-700"><Printer size={14} /></button>
-                      <button onClick={() => openEdit(c)} title="Editar"
-                        className="p-1.5 hover:bg-gray-100 rounded-lg transition text-gray-400 hover:text-gray-700"><Pencil size={14} /></button>
-                      <button onClick={() => deleteCot(c.id, c.numero)} title="Eliminar"
-                        className="p-1.5 hover:bg-red-50 rounded-lg transition text-gray-400 hover:text-red-500"><Trash2 size={14} /></button>
+                    <div className="flex justify-end">
+                      <ActionMenu actions={[
+                        { label: 'Ver', icon: Eye, onClick: () => setPreviewCot(c) },
+                        { label: 'Enviar por WhatsApp', icon: Share2, onClick: () => directShare(c) },
+                        { label: 'Enviar por correo', icon: Mail, onClick: () => directEmail(c) },
+                        { label: 'Descargar PDF', icon: Download, onClick: () => directDownload(c) },
+                        { label: 'Imprimir', icon: Printer, onClick: () => directPrint(c) },
+                        { label: 'Editar', icon: Pencil, onClick: () => openEdit(c) },
+                        { label: 'Eliminar', icon: Trash2, danger: true, onClick: () => deleteCot(c.id, c.numero) },
+                      ]} />
                     </div>
                   </td>
                 </tr>

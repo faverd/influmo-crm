@@ -111,7 +111,7 @@ export default function TopBar() {
   }
 
   return (
-    <div ref={ref} className="h-14 shrink-0 bg-deep text-white flex items-center justify-end gap-1.5 px-4 relative z-50">
+    <div ref={ref} className="h-16 shrink-0 bg-deep text-white flex items-center justify-end gap-1.5 px-4 relative z-50">
       {/* Bell */}
       <div className="relative">
         <button onClick={() => setNotifOpen(true)}

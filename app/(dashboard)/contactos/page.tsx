@@ -8,6 +8,7 @@ import {
 import { cn } from '@/lib/utils'
 import { alertDialog, confirmDialog } from '@/lib/dialogs'
 import { composeEmail } from '@/lib/mail-compose'
+import ActionMenu from '@/components/action-menu'
 
 interface Attachment { url: string; name: string; type: string }
 interface Contact {
@@ -194,11 +195,14 @@ export default function ContactosPage() {
                         </div>
                       </td>
                       <td className="px-4 py-3">
-                        <div className="flex items-center justify-end gap-0.5 whitespace-nowrap">
-                          <button onClick={() => setViewing(c)} title="Ver" className="p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-blue-500 transition"><Eye size={15} /></button>
-                          {c.phone && <a href={`https://wa.me/${c.phone.replace(/\D/g, '')}`} target="_blank" rel="noopener" title="Compartir por WhatsApp" className="p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-green-600 transition"><Share2 size={15} /></a>}
-                          <button onClick={() => { setEditing(c); setShowModal(true) }} title="Editar" className="p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-amber-500 transition"><Pencil size={15} /></button>
-                          <button onClick={() => remove(c)} title="Eliminar" className="p-1.5 rounded-lg text-gray-400 hover:bg-red-50 hover:text-red-500 transition"><Trash2 size={15} /></button>
+                        <div className="flex justify-end">
+                          <ActionMenu actions={[
+                            { label: 'Ver', icon: Eye, onClick: () => setViewing(c) },
+                            { label: 'Enviar por WhatsApp', icon: Share2, href: `https://wa.me/${(c.phone || '').replace(/\D/g, '')}`, hidden: !c.phone },
+                            { label: 'Enviar por correo', icon: Mail, onClick: () => composeEmail({ to: c.email, subject: `Contacto — ${c.name}` }), hidden: !c.email },
+                            { label: 'Editar', icon: Pencil, onClick: () => { setEditing(c); setShowModal(true) } },
+                            { label: 'Eliminar', icon: Trash2, danger: true, onClick: () => remove(c) },
+                          ]} />
                         </div>
                       </td>
                     </tr>

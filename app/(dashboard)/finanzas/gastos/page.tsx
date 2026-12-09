@@ -1,6 +1,7 @@
 ﻿'use client'
 import { useState, useEffect } from 'react'
 import { Plus, TrendingDown, Search, Tag } from 'lucide-react'
+import StatCard, { STAT_COLORS } from '@/components/stat-card'
 import { alertDialog } from '@/lib/dialogs'
 
 type Gasto = { id: string; descripcion: string; categoria: string; monto: number; moneda: string; proveedor: string; fecha: string; notas: string }
@@ -64,11 +65,8 @@ export default function GastosPage() {
           { label: 'Este mes', value: `S/ ${totalMes.toFixed(2)}` },
           { label: 'Total gastos', value: `S/ ${totalGeneral.toFixed(2)}` },
           { label: 'Categorías', value: [...new Set(list.map(g => g.categoria))].length },
-        ].map(s => (
-          <div key={s.label} className="bg-white rounded-xl border border-gray-100 p-4">
-            <p className="text-xs text-gray-400 mb-1">{s.label}</p>
-            <p className="text-xl font-bold text-gray-800">{s.value}</p>
-          </div>
+        ].map((s, i) => (
+          <StatCard key={s.label} label={s.label} value={s.value} color={STAT_COLORS[i]} />
         ))}
       </div>
 

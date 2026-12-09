@@ -1,6 +1,7 @@
 ﻿'use client'
 import { useState, useEffect } from 'react'
 import { Plus, Receipt, CheckCircle, XCircle, Clock, Search } from 'lucide-react'
+import StatCard, { STAT_COLORS } from '@/components/stat-card'
 import { alertDialog } from '@/lib/dialogs'
 
 type Factura = {
@@ -82,11 +83,8 @@ export default function FacturasPage() {
           { label: 'Pagadas', value: stats.pagadas },
           { label: 'Pendientes', value: stats.pendientes },
           { label: 'Cobrado', value: fmt(stats.monto) },
-        ].map(s => (
-          <div key={s.label} className="bg-white rounded-xl border border-gray-100 p-4">
-            <p className="text-xs text-gray-400 mb-1">{s.label}</p>
-            <p className="text-xl font-bold text-gray-800">{s.value}</p>
-          </div>
+        ].map((s, i) => (
+          <StatCard key={s.label} label={s.label} value={s.value} color={STAT_COLORS[i]} />
         ))}
       </div>
 

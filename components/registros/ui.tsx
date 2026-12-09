@@ -14,7 +14,7 @@ export function KpiCard({ label, value, icon, color = '#0d9488', sub }: {
   label: string; value: string | number; icon?: React.ReactNode; color?: string; sub?: string
 }) {
   return (
-    <div className="bg-white rounded-xl border border-gray-100 flex items-center gap-3 p-4">
+    <div className="bg-white rounded-md border border-gray-200 border-l-[3px] shadow-sm flex items-center gap-3 px-4 py-2.5" style={{ borderLeftColor: color }}>
       {icon && (
         <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: color + '18', color }}>
           {icon}

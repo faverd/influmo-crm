@@ -7,7 +7,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <Sidebar />
       <div className="flex-1 min-w-0 flex flex-col">
         <TopBar />
-        <main className="flex-1 min-h-0 overflow-auto bg-bg md:rounded-tl-[28px]">
+        <main className="flex-1 min-h-0 overflow-auto bg-bg md:rounded-tl-[16px]">
           {children}
         </main>
       </div>

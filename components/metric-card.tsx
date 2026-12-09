@@ -12,7 +12,7 @@ interface Props {
 
 export default function MetricCard({ icon: Icon, label, value, delta, positive, iconBg = 'bg-brand/10' }: Props) {
   return (
-    <div className="card flex flex-col gap-3">
+    <div className="card border-l-[3px] border-l-brand flex flex-col gap-2">
       <div className="flex items-center justify-between">
         <span className="text-sm text-gray-500 font-medium">{label}</span>
         <div className={cn('w-8 h-8 rounded-lg flex items-center justify-center', iconBg)}>

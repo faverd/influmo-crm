@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Eye, Share2, Mail, Printer, Pencil, Trash2, X } from 'lucide-react'
 import { composeEmail } from '@/lib/mail-compose'
+import ActionMenu from '@/components/action-menu'
 
 export interface RecordView {
   title: string
@@ -31,8 +32,6 @@ function printRecord(v: RecordView) {
   if (w) { w.document.write(html); w.document.close() }
 }
 
-const iconBtn = 'p-1 text-gray-400 transition-colors'
-
 export function RowActions<T extends { id: string }>({ record, describe, onEdit, onDelete, canWrite, hideShare, hideMail }: {
   record: T
   describe: (r: T) => RecordView
@@ -50,14 +49,14 @@ export function RowActions<T extends { id: string }>({ record, describe, onEdit,
 
   return (
     <>
-      <div className="inline-flex items-center gap-0.5 whitespace-nowrap">
-        <button onClick={() => setView(true)} title="Ver" className={`${iconBtn} hover:text-blue-500`}><Eye size={14} /></button>
-        {!hideShare && <button onClick={share} title="Compartir por WhatsApp" className={`${iconBtn} hover:text-green-600`}><Share2 size={14} /></button>}
-        {!hideMail && <button onClick={mail} title="Enviar por correo" className={`${iconBtn} hover:text-amber-600`}><Mail size={14} /></button>}
-        <button onClick={() => printRecord(v)} title="Imprimir" className={`${iconBtn} hover:text-gray-700`}><Printer size={14} /></button>
-        <button onClick={() => onEdit(record)} title="Editar" className={`${iconBtn} hover:text-brand`}><Pencil size={14} /></button>
-        {canWrite && <button onClick={() => onDelete(record.id)} title="Eliminar" className={`${iconBtn} hover:text-red-500`}><Trash2 size={14} /></button>}
-      </div>
+      <ActionMenu actions={[
+        { label: 'Ver', icon: Eye, onClick: () => setView(true) },
+        { label: 'Enviar por WhatsApp', icon: Share2, onClick: share, hidden: hideShare },
+        { label: 'Enviar por correo', icon: Mail, onClick: mail, hidden: hideMail },
+        { label: 'Imprimir', icon: Printer, onClick: () => printRecord(v) },
+        { label: 'Editar', icon: Pencil, onClick: () => onEdit(record) },
+        { label: 'Eliminar', icon: Trash2, danger: true, onClick: () => onDelete(record.id), hidden: !canWrite },
+      ]} />
 
       {view && (
         <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/50 p-3" onClick={() => setView(false)}>

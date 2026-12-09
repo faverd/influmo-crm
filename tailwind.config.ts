@@ -25,9 +25,11 @@ const config: Config = {
           active: '#f5a623',
         },
       },
+      // Small, uniform curves across the whole system
       borderRadius: {
-        card: '16px',
-        btn: '10px',
+        sm: '2px', DEFAULT: '3px', md: '4px', lg: '5px', xl: '6px', '2xl': '8px', '3xl': '10px',
+        card: '6px',
+        btn: '5px',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
