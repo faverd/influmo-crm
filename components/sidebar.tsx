@@ -239,13 +239,10 @@ function SidebarInner() {
         </button>
 
       {/* Logo — sits in the same dark band as the top bar */}
-      <div className={cn('h-14 shrink-0 flex items-center gap-2.5 px-4', collapsed && 'justify-center px-2')}>
+      <div className={cn('h-14 shrink-0 flex items-center justify-center gap-2.5 px-4', collapsed && 'px-2')}>
         {navLogo ? (
-          // White chip keeps any logo legible on the dark background
-          <span className="bg-white rounded-lg px-2 py-1 flex items-center shrink-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={navLogo} alt="Logo" className={cn('object-contain', collapsed ? 'w-7 h-7' : 'h-8 max-w-[170px]')} />
-          </span>
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={navLogo} alt="Logo" className={cn('object-contain', collapsed ? 'w-8 h-8' : 'h-10 max-w-[190px]')} />
         ) : (
           <>
             <div className="w-9 h-9 bg-brand rounded-xl flex items-center justify-center shrink-0 shadow-sm">
