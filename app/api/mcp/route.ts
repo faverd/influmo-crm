@@ -14,6 +14,11 @@ const COT_COLS = [
   'ref_ubicacion', 'moneda', 'estado', 'notas', 'fecha_emision', 'fecha_vencimiento',
 ]
 
+const FAC_COLS = [
+  'cotizacion_id', 'cliente_nombre', 'cliente_email', 'cliente_ruc', 'estado', 'moneda', 'notas',
+  'fecha_emision', 'fecha_vencimiento', 'fecha_pago',
+]
+
 // Lista blanca de tablas/campos que el agente puede leer y escribir.
 const TABLAS: Record<string, { table: string; search: string[]; cols: string[]; required: string }> = {
   contactos: {
@@ -34,6 +39,11 @@ const TABLAS: Record<string, { table: string; search: string[]; cols: string[]; 
       'fecha_fin', 'progreso', 'notas', 'cotizacion_id'],
   },
   cotizaciones: { table: 'cotizaciones', search: ['numero', 'cliente_nombre', 'cliente_email'], cols: COT_COLS, required: 'cliente_nombre' },
+  facturas: { table: 'facturas', search: ['numero', 'cliente_nombre', 'cliente_email', 'cliente_ruc'], cols: FAC_COLS, required: 'cliente_nombre' },
+  gastos: {
+    table: 'gastos', search: ['descripcion', 'proveedor', 'categoria'], required: 'descripcion',
+    cols: ['descripcion', 'categoria', 'monto', 'moneda', 'proveedor', 'proyecto_id', 'fecha', 'comprobante_url', 'notas'],
+  },
 }
 const TABLA_ENUM = Object.keys(TABLAS)
 
@@ -47,11 +57,12 @@ const itemSchema = {
   required: ['descripcion', 'cantidad', 'precio_unitario'],
 }
 const cotProps = Object.fromEntries(COT_COLS.map(c => [c, { type: 'string' }]))
+const facProps = Object.fromEntries(FAC_COLS.map(c => [c, { type: 'string' }]))
 
 const TOOLS = [
   {
     name: 'buscar',
-    description: 'Busca/lista registros del CRM. tabla: contactos, empresas, proyectos o cotizaciones. Sin "q" devuelve los más recientes.',
+    description: 'Busca/lista registros del CRM. tabla: contactos (clientes), empresas, proyectos, cotizaciones, facturas o gastos. Sin "q" devuelve los más recientes.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -63,12 +74,12 @@ const TOOLS = [
   },
   {
     name: 'guardar_registro',
-    description: 'Crea un contacto, empresa o proyecto (sin id) o lo actualiza (con id). Para cotizaciones usa crear_cotizacion / actualizar_cotizacion.',
+    description: 'Crea un contacto/cliente, empresa, proyecto o gasto (sin id) o lo actualiza (con id). Cotizaciones y facturas tienen sus propias herramientas.',
     inputSchema: {
       type: 'object',
       properties: {
-        tabla: { type: 'string', enum: ['contactos', 'empresas', 'proyectos'] }, id: { type: 'string', description: 'UUID; solo para actualizar' },
-        datos: { type: 'object', description: 'Campos a guardar. contactos: nombre_completo*, email, telefono, whatsapp, cargo, empresa_nombre… empresas: razon_social*, ruc, direccion, contacto_*… proyectos: nombre*, cliente_nombre*, estado, presupuesto, fecha_inicio…' },
+        tabla: { type: 'string', enum: ['contactos', 'empresas', 'proyectos', 'gastos'] }, id: { type: 'string', description: 'UUID; solo para actualizar' },
+        datos: { type: 'object', description: 'Campos a guardar. contactos: nombre_completo*, email, telefono, whatsapp, cargo, empresa_nombre… empresas: razon_social*, ruc, direccion, contacto_*… proyectos: nombre*, cliente_nombre*, estado, presupuesto, fecha_inicio… gastos: descripcion*, monto*, categoria (materiales, mano de obra, transporte, herramientas, marketing, oficina, servicios, otros), moneda, proveedor, fecha, notas' },
       },
       required: ['tabla', 'datos'],
     },
@@ -88,6 +99,24 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: { id: { type: 'string' }, ...cotProps, items: { type: 'array', items: itemSchema } },
+      required: ['id'],
+    },
+  },
+  {
+    name: 'crear_factura',
+    description: 'Crea una factura (FAC-####, estado pendiente; IGV 18% y total se calculan solos). Puedes enlazarla con cotizacion_id.',
+    inputSchema: {
+      type: 'object',
+      properties: { ...facProps, items: { type: 'array', items: itemSchema }, moneda: { type: 'string', enum: ['PEN', 'USD'] } },
+      required: ['cliente_nombre', 'items'],
+    },
+  },
+  {
+    name: 'actualizar_factura',
+    description: 'Actualiza una factura por id (estado: pendiente, pagada, vencida, anulada; al marcar pagada se pone fecha_pago de hoy si no la envías). Si envías items se recalculan los totales.',
+    inputSchema: {
+      type: 'object',
+      properties: { id: { type: 'string' }, ...facProps, items: { type: 'array', items: itemSchema } },
       required: ['id'],
     },
   },
@@ -144,8 +173,11 @@ async function runTool(name: string, a: Args): Promise<unknown> {
 
   if (name === 'guardar_registro') {
     const t = TABLAS[String(a.tabla)]
-    if (!t || a.tabla === 'cotizaciones') throw new Error('tabla debe ser contactos, empresas o proyectos')
+    if (!t || !['contactos', 'empresas', 'proyectos', 'gastos'].includes(String(a.tabla))) {
+      throw new Error('tabla debe ser contactos, empresas, proyectos o gastos')
+    }
     const payload = pick((a.datos ?? {}) as Args, t.cols)
+    if ('monto' in payload && !(Number(payload.monto) >= 0)) throw new Error('datos.monto debe ser un número >= 0')
     if (a.id) {
       if (!UUID.test(String(a.id))) throw new Error('id inválido')
       const { data, error } = await db.from(t.table).update(payload).eq('id', a.id).select().single()
@@ -154,6 +186,7 @@ async function runTool(name: string, a: Args): Promise<unknown> {
     }
     if (!String(payload[t.required] ?? '').trim()) throw new Error(`datos.${t.required} es obligatorio`)
     if (a.tabla === 'proyectos' && !payload.cliente_nombre) throw new Error('datos.cliente_nombre es obligatorio')
+    if (a.tabla === 'gastos' && !(Number(payload.monto) >= 0)) throw new Error('datos.monto es obligatorio')
     const { data, error } = await db.from(t.table).insert(payload).select().single()
     if (error) throw new Error(error.message)
     return data
@@ -178,6 +211,27 @@ async function runTool(name: string, a: Args): Promise<unknown> {
     const patch: Record<string, unknown> = pick(a, COT_COLS)
     if ('items' in a) { const items = validItems(a.items); Object.assign(patch, { items }, totals(items)) }
     const { data, error } = await db.from('cotizaciones').update(patch).eq('id', a.id).select().single()
+    if (error) throw new Error(error.message)
+    return data
+  }
+
+  if (name === 'crear_factura') {
+    const items = validItems(a.items)
+    if (!String(a.cliente_nombre ?? '').trim()) throw new Error('cliente_nombre es obligatorio')
+    const { count } = await db.from('facturas').select('*', { count: 'exact', head: true })
+    const numero = `FAC-${String((count ?? 0) + 1).padStart(4, '0')}`
+    const row = { estado: 'pendiente', moneda: 'PEN', ...pick(a, FAC_COLS), numero, items, ...totals(items) }
+    const { data, error } = await db.from('facturas').insert(row).select().single()
+    if (error) throw new Error(error.message)
+    return data
+  }
+
+  if (name === 'actualizar_factura') {
+    if (!UUID.test(String(a.id))) throw new Error('id inválido')
+    const patch: Record<string, unknown> = { ...pick(a, FAC_COLS), updated_at: new Date().toISOString() }
+    if (a.estado === 'pagada' && !patch.fecha_pago) patch.fecha_pago = new Date().toISOString().slice(0, 10)
+    if ('items' in a) { const items = validItems(a.items); Object.assign(patch, { items }, totals(items)) }
+    const { data, error } = await db.from('facturas').update(patch).eq('id', a.id).select().single()
     if (error) throw new Error(error.message)
     return data
   }
