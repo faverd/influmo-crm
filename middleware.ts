@@ -11,6 +11,8 @@ export async function middleware(req: NextRequest) {
     pathname.startsWith('/api/webhook') ||
     pathname.startsWith('/api/auth') ||
     pathname.startsWith('/api/cron') ||
+    pathname === '/api/mcp' || // propia auth: Bearer MCP_API_KEY
+
     pathname === '/api/branding' ||
     pathname === '/manifest.webmanifest' ||
     pathname === '/sw.js' ||
