@@ -110,7 +110,7 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="p-3 sm:p-6 max-w-5xl mx-auto">
+    <div className="p-3 sm:p-6 max-w-none">
       <div className="flex items-center justify-between mb-4 sm:mb-6">
         <div>
           <h1 className="text-lg sm:text-2xl font-bold text-gray-900 flex items-center gap-2 truncate">

@@ -31,7 +31,7 @@ export default function GeoMapaPage() {
   const topZonas = useMemo(() => (data?.zonas ?? []).slice(0, 8), [data])
 
   return (
-    <div className="p-3 sm:p-6 max-w-7xl mx-auto">
+    <div className="p-3 sm:p-6 max-w-none">
       <div className="mb-4 flex items-center justify-between flex-wrap gap-2">
         <div>
           <h1 className="text-lg sm:text-2xl font-bold text-gray-900 flex items-center gap-2"><MapPin size={22} className="text-brand" /> Mapa Comercial</h1>

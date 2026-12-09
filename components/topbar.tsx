@@ -111,12 +111,12 @@ export default function TopBar() {
   }
 
   return (
-    <div ref={ref} className="h-12 shrink-0 bg-white border-b border-gray-100 flex items-center justify-end gap-1 px-4 relative z-50">
+    <div ref={ref} className="h-14 shrink-0 bg-deep text-white flex items-center justify-end gap-1.5 px-4 relative z-50">
       {/* Bell */}
       <div className="relative">
         <button onClick={() => setNotifOpen(true)}
           title="Notificaciones"
-          className="relative w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition">
+          className="relative w-9 h-9 rounded-lg flex items-center justify-center text-white/80 hover:bg-white/10 hover:text-white transition">
           <Bell size={16} className={ringing ? 'bell-ring' : ''} />
           {unreadCount > 0 && (
             <span className="absolute top-1 right-1 min-w-[14px] h-[14px] px-0.5 rounded-full bg-red-500 text-white text-[9px] font-bold flex items-center justify-center leading-none">
@@ -136,7 +136,7 @@ export default function TopBar() {
 
       {/* Home */}
       <Link href="/dashboard" title="Inicio"
-        className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition">
+        className="w-9 h-9 rounded-lg flex items-center justify-center text-white/80 hover:bg-white/10 hover:text-white transition">
         <Home size={16} />
       </Link>
 
@@ -144,7 +144,7 @@ export default function TopBar() {
       <div className="relative">
         <button onClick={() => setOpenMenu(m => m === 'palette' ? null : 'palette')}
           title="Color de acento"
-          className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition">
+          className="w-9 h-9 rounded-lg flex items-center justify-center text-white/80 hover:bg-white/10 hover:text-white transition">
           <Palette size={16} />
         </button>
         {openMenu === 'palette' && (
@@ -164,19 +164,19 @@ export default function TopBar() {
 
       {/* Dark mode toggle */}
       <button onClick={toggleDark} title={dark ? 'Modo claro' : 'Modo oscuro'}
-        className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition">
+        className="w-9 h-9 rounded-lg flex items-center justify-center text-white/80 hover:bg-white/10 hover:text-white transition">
         {dark ? <Sun size={16} /> : <Moon size={16} />}
       </button>
 
       {/* Settings */}
       <Link href="/settings" title="Configuración"
-        className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition">
+        className="w-9 h-9 rounded-lg flex items-center justify-center text-white/80 hover:bg-white/10 hover:text-white transition">
         <Settings size={16} />
       </Link>
 
       {/* Logout */}
       <button onClick={handleLogout} title="Cerrar sesión"
-        className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:bg-red-50 hover:text-red-500 transition">
+        className="w-9 h-9 rounded-lg flex items-center justify-center text-white/80 hover:bg-red-500/20 hover:text-white transition">
         <LogOut size={16} />
       </button>
     </div>

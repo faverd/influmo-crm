@@ -11,7 +11,14 @@
   --brand-rgb: 22 163 74;
   --brand-dark-rgb: 21 128 61;
   --brand-light: #dcfce7;
+  /* Deep shade of the brand color for the sidebar / top band; follows any brand change */
+  --brand-deep: color-mix(in srgb, rgb(var(--brand-rgb)) 38%, #000);
 }
+
+.sidebar-scroll { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.25) transparent; }
+.sidebar-scroll::-webkit-scrollbar { width: 5px; }
+.sidebar-scroll::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.25); }
+.sidebar-scroll::-webkit-scrollbar-thumb:hover { background: rgb(255 255 255 / 0.4); }
 
 /* Black & white mode — desaturates the whole UI */
 html.bw-mode { filter: grayscale(1); }

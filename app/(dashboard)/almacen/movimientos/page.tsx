@@ -43,7 +43,7 @@ export default function MovimientosPage() {
   const salidas = movs.filter(m => m.tipo === 'salida').reduce((s, m) => s + m.cantidad, 0)
 
   return (
-    <div className="p-3 sm:p-6 max-w-5xl mx-auto">
+    <div className="p-3 sm:p-6 max-w-none">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
           <ArrowLeftRight size={22} className="text-brand" />

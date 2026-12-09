@@ -32,7 +32,7 @@ export default function UbicacionesPage() {
   const points = rows.filter(r => r.lat != null && r.lon != null).map(r => ({ lat: r.lat!, lon: r.lon!, tipo: r.tipo, nombre: r.nombre, departamento: r.departamento || '' }))
 
   return (
-    <div className="p-3 sm:p-6 max-w-6xl mx-auto">
+    <div className="p-3 sm:p-6 max-w-none">
       <div className="mb-4 flex items-center justify-between flex-wrap gap-2">
         <div>
           <h1 className="text-lg sm:text-2xl font-bold text-gray-900 flex items-center gap-2"><Store size={22} className="text-brand" /> Ubicaciones Comerciales</h1>

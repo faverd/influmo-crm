@@ -212,7 +212,7 @@ export default function PlantillasPage() {
   if (editing) return <Editor initial={editing} settings={settings} onClose={() => setEditing(null)} onSave={save} />
 
   return (
-    <div className="p-3 sm:p-6 max-w-6xl mx-auto">
+    <div className="p-3 sm:p-6 max-w-none">
       <div className="mb-5 flex items-center justify-between flex-wrap gap-2">
         <div>
           <h1 className="text-lg sm:text-2xl font-bold text-gray-900 flex items-center gap-2"><FileSignature size={22} className="text-brand" /> Plantillas</h1>

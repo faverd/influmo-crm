@@ -47,7 +47,7 @@ export default function GastosPage() {
   const totalGeneral = list.reduce((s, g) => s + g.monto, 0)
 
   return (
-    <div className="p-3 sm:p-6 max-w-7xl mx-auto">
+    <div className="p-3 sm:p-6 max-w-none">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-lg sm:text-2xl font-bold text-gray-900 truncate">Gastos</h1>

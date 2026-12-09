@@ -37,7 +37,7 @@ export default function EventosPorZonaPage() {
     : []
 
   return (
-    <div className="p-3 sm:p-6 max-w-5xl mx-auto">
+    <div className="p-3 sm:p-6 max-w-none">
       <div className="flex items-center gap-3 mb-6">
         <MapPinned size={22} className="text-brand" />
         <div>

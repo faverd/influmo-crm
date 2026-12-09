@@ -41,7 +41,7 @@ export default function AlmacenDashboardPage() {
   ]
 
   return (
-    <div className="p-3 sm:p-6 max-w-6xl mx-auto">
+    <div className="p-3 sm:p-6 max-w-none">
       <div className="mb-6">
         <h1 className="text-lg sm:text-2xl font-bold text-gray-900 truncate">Almacén</h1>
         <p className="text-sm text-gray-500 mt-0.5 hidden sm:block">Panorama general de inventario y movimientos</p>

@@ -11,6 +11,7 @@ const config: Config = {
       colors: {
         bg: '#dde8ed',
         surface: '#ffffff',
+        deep: 'var(--brand-deep)',
         brand: {
           DEFAULT: 'rgb(var(--brand-rgb) / <alpha-value>)',
           light: 'var(--brand-light)',

@@ -44,7 +44,7 @@ export default function ComunicacionContactosPage() {
   )
 
   return (
-    <div className="p-3 sm:p-6 max-w-4xl mx-auto">
+    <div className="p-3 sm:p-6 max-w-none">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-lg sm:text-2xl font-bold text-gray-900 truncate">Contactos de Comunicación</h1>

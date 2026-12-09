@@ -68,7 +68,7 @@ export default function ClientesPage() {
   }
 
   return (
-    <div className="p-3 sm:p-6 max-w-6xl mx-auto">
+    <div className="p-3 sm:p-6 max-w-none">
       <div className="flex items-start justify-between gap-3 mb-5">
         <div>
           <h1 className="text-lg sm:text-2xl font-bold text-gray-900">Clientes</h1>

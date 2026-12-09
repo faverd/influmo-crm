@@ -82,7 +82,7 @@ export default function NotasPage() {
   }
 
   return (
-    <div className="p-3 sm:p-6 max-w-6xl mx-auto">
+    <div className="p-3 sm:p-6 max-w-none">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
           <StickyNote size={22} className="text-brand" />
